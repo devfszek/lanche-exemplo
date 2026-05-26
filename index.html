@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lanchonete Fulano de Tal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #160804; color: #fff; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1120px, 92%); margin: auto; }
+
+    header {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 10;
+      background: rgba(22, 8, 4, .86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 184, 77, .18);
+    }
+
+    nav { height: 74px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 1.3rem; font-weight: 900; letter-spacing: -.04em; }
+    .logo span { color: #ffb347; }
+    .menu { display: flex; gap: 26px; color: #ffd9ac; font-size: .95rem; }
+    .menu a:hover { color: #ffb347; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 22px; border-radius: 999px; font-weight: 900;
+      transition: .25s; border: none; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-zap { background: linear-gradient(135deg, #25d366, #7dffae); color: #04160b; }
+    .btn-insta { background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #fff; }
+    .btn-ifood { background: #ea1d2c; color: #fff; }
+    .btn-dark { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #fff; }
+
+    .hero {
+      min-height: 100vh; padding: 145px 0 80px; display: flex; align-items: center;
+      background:
+        radial-gradient(circle at 78% 20%, rgba(255, 122, 24, .32), transparent 34%),
+        radial-gradient(circle at 15% 85%, rgba(234, 29, 44, .22), transparent 30%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 50px; align-items: center; }
+    .badge {
+      display: inline-block; padding: 9px 14px; border-radius: 999px; margin-bottom: 24px;
+      background: rgba(255, 179, 71, .12); border: 1px solid rgba(255, 179, 71, .28);
+      color: #ffd49b; font-weight: 800;
+    }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.7rem); line-height: .94; letter-spacing: -.07em; margin-bottom: 24px; }
+    h1 span, .gradient { background: linear-gradient(135deg, #ffb347, #ff7a18, #ea1d2c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: #f4d0a3; font-size: 1.12rem; line-height: 1.75; max-width: 620px; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+
+    .infos { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .info { padding: 18px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+    .info strong { display: block; font-size: 1.15rem; margin-bottom: 5px; }
+    .info small { color: #d8b88f; }
+
+    .photo-card { padding: 22px; border-radius: 34px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 35px 90px rgba(0,0,0,.45); }
+    .food-photo {
+      min-height: 500px; border-radius: 26px; padding: 26px; display: flex; align-items: end;
+      background: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.7)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80');
+      background-size: cover; background-position: center;
+    }
+    .price-box { width: 100%; padding: 22px; border-radius: 22px; background: rgba(22,8,4,.84); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.16); }
+    .price-box h3 { font-size: 1.55rem; margin-bottom: 8px; }
+    .price-box strong { color: #ffb347; font-size: 2.2rem; }
+
+    section { padding: 88px 0; }
+    .section-title { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+    .section-title h2 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -.06em; margin-bottom: 16px; }
+    .section-title p { color: #d8b88f; line-height: 1.7; }
+
+    .cards, .menu-grid, .combo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .card, .item, .combo {
+      padding: 26px; border-radius: 28px; background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.1); transition: .25s;
+    }
+    .card:hover, .item:hover, .combo:hover { transform: translateY(-7px); border-color: rgba(255,179,71,.45); }
+    .icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: linear-gradient(135deg,#ff7a18,#ffb347); font-size: 1.6rem; margin-bottom: 18px; }
+    .card h3, .item h3, .combo h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .card p, .item p, .combo p, .combo li { color: #e8c9a0; line-height: 1.6; }
+
+    .food-img { height: 210px; border-radius: 22px; background-size: cover; background-position: center; margin-bottom: 18px; }
+    .img1 { background-image: url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80'); }
+    .img2 { background-image: url('https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=900&q=80'); }
+    .img3 { background-image: url('https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=900&q=80'); }
+    .price { color: #ffb347; font-size: 1.65rem; font-weight: 900; margin-top: 12px; }
+
+    .combo ul { list-style: none; display: grid; gap: 11px; margin: 18px 0; }
+    .combo li::before { content: '✓'; color: #ffb347; font-weight: 900; margin-right: 9px; }
+    .combo.featured { background: linear-gradient(180deg, rgba(255,122,24,.18), rgba(255,255,255,.055)); border-color: rgba(255,179,71,.45); }
+
+    .cta { text-align: center; padding: 58px; border-radius: 40px; background: linear-gradient(135deg, rgba(255,122,24,.18), rgba(234,29,44,.13)); border: 1px solid rgba(255,255,255,.12); }
+    .cta h2 { font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: -.06em; margin-bottom: 18px; }
+    .cta p { color: #e8c9a0; max-width: 680px; margin: 0 auto 28px; line-height: 1.7; }
+
+    footer { padding: 32px 0; text-align: center; color: #d8b88f; border-top: 1px solid rgba(255,255,255,.08); }
+
+    @media (max-width: 900px) {
+      .menu { display: none; }
+      .hero-grid, .cards, .menu-grid, .combo-grid { grid-template-columns: 1fr; }
+      .infos { grid-template-columns: 1fr; }
+      .hero { padding-top: 125px; }
+      .cta { padding: 34px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#">Lanchonete <span>Fulano de Tal</span></a>
+        <div class="menu">
+          <a href="#sobre">Sobre</a>
+          <a href="#cardapio">Cardápio</a>
+          <a href="#combos">Combos</a>
+          <a href="#contato">Contato</a>
+        </div>
+        <a class="btn btn-zap" href="https://wa.me/5592999999999?text=Olá,%20quero%20fazer%20um%20pedido" target="_blank">Pedir no WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">🍔 Lanches artesanais, combos e delivery</div>
+          <h1>O lanche perfeito para matar sua fome com <span>sabor de verdade.</span></h1>
+          <p>Na Lanchonete Fulano de Tal você encontra hambúrgueres, batatas, combos, bebidas geladas e atendimento rápido para pedir pelo WhatsApp, Instagram ou iFood.</p>
+          <div class="hero-actions">
+            <a class="btn btn-zap" href="https://wa.me/5592999999999?text=Olá,%20quero%20fazer%20um%20pedido" target="_blank">WhatsApp</a>
+            <a class="btn btn-insta" href="https://instagram.com/sualanchonete" target="_blank">Instagram</a>
+            <a class="btn btn-ifood" href="https://www.ifood.com.br/" target="_blank">iFood</a>
+          </div>
+          <div class="infos">
+            <div class="info"><strong>30-45 min</strong><small>tempo médio</small></div>
+            <div class="info"><strong>4.9 ★</strong><small>avaliação</small></div>
+            <div class="info"><strong>18h às 00h</strong><small>atendimento</small></div>
+          </div>
+        </div>
+        <div class="photo-card">
+          <div class="food-photo">
+            <div class="price-box">
+              <h3>Combo Especial da Casa</h3>
+              <p>Burger artesanal + batata + refrigerante</p>
+              <strong>R$ 34,90</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-title">
+          <h2>Por que pedir aqui?</h2>
+          <p>Uma página modelo para mostrar como uma lanchonete pode vender mais com presença digital profissional.</p>
+        </div>
+        <div class="cards">
+          <div class="card"><div class="icon">🔥</div><h3>Sabor artesanal</h3><p>Lanches preparados com ingredientes selecionados e aquele toque especial da casa.</p></div>
+          <div class="card"><div class="icon">📲</div><h3>Pedido fácil</h3><p>Botões diretos para WhatsApp, Instagram e iFood para o cliente pedir sem complicação.</p></div>
+          <div class="card"><div class="icon">🚚</div><h3>Delivery rápido</h3><p>Informações claras de horário, entrega, combos e formas de contato em um só lugar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cardapio">
+      <div class="container">
+        <div class="section-title">
+          <h2>Mais pedidos</h2>
+          <p>Cardápio visual com produtos em destaque para aumentar a vontade de comprar.</p>
+        </div>
+        <div class="menu-grid">
+          <div class="item"><div class="food-img img1"></div><h3>Burger Clássico</h3><p>Pão brioche, carne artesanal, queijo, salada e molho especial.</p><div class="price">R$ 24,90</div></div>
+          <div class="item"><div class="food-img img2"></div><h3>Duplo Cheddar</h3><p>Duas carnes, cheddar cremoso, bacon crocante e molho da casa.</p><div class="price">R$ 32,90</div></div>
+          <div class="item"><div class="food-img img3"></div><h3>Batata Especial</h3><p>Batata crocante com cheddar, bacon e finalização especial.</p><div class="price">R$ 19,90</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="combos">
+      <div class="container">
+        <div class="section-title">
+          <h2>Combos da casa</h2>
+          <p>Combos organizados deixam a escolha mais rápida e aumentam o ticket médio.</p>
+        </div>
+        <div class="combo-grid">
+          <div class="combo"><h3>Combo Individual</h3><ul><li>1 burger clássico</li><li>1 batata pequena</li><li>1 refrigerante lata</li></ul><div class="price">R$ 34,90</div></div>
+          <div class="combo featured"><h3>Combo Casal</h3><ul><li>2 burgers artesanais</li><li>1 batata grande</li><li>2 bebidas</li></ul><div class="price">R$ 69,90</div></div>
+          <div class="combo"><h3>Combo Família</h3><ul><li>4 burgers</li><li>2 batatas grandes</li><li>1 refrigerante 2L</li></ul><div class="price">R$ 119,90</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="cta">
+          <h2>Peça agora na Lanchonete Fulano de Tal</h2>
+          <p>Escolha seu canal preferido e faça seu pedido. Essa seção pode ser adaptada com número real, Instagram real e link direto do iFood do cliente.</p>
+          <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+            <a class="btn btn-zap" href="https://wa.me/5592999999999?text=Olá,%20quero%20fazer%20um%20pedido" target="_blank">Pedir no WhatsApp</a>
+            <a class="btn btn-insta" href="https://instagram.com/sualanchonete" target="_blank">Ver Instagram</a>
+            <a class="btn btn-ifood" href="https://www.ifood.com.br/" target="_blank">Abrir iFood</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Lanchonete Fulano de Tal — Exemplo de landing page criada por Zek Developer Software Service.</p>
+    </div>
+  </footer>
+</body>
+</html>
